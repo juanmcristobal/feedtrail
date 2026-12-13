@@ -114,6 +114,17 @@ def test_parse_accepts_bytes_content():
     assert "error" not in parsed
 
 
+def test_parse_removes_invalid_xml_control_chars_before_validation():
+    xml = """<rss version="2.0"><channel><title>Feed</title>
+    <item><title>Entry</title><description><![CDATA[before\x0bafter]]></description>
+    </item></channel></rss>"""
+
+    parsed = FeedParser().parse(xml)
+
+    assert "error" not in parsed
+    assert parsed["items"][0]["description"] == "beforeafter"
+
+
 def test_parse_atom_end_to_end_and_link_resolution():
     parser = FeedParser()
     parsed = parser.parse(ATOM_WITH_NAMESPACES, base_url="https://example.com")
