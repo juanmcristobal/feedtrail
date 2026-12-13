@@ -11,6 +11,7 @@ from urllib.parse import urljoin
 from feedtrail.utils.date_utils import auto_convert_date
 from feedtrail.utils.xml_utils import (clean_text, extract_valid_xml,
                                        fix_content, fix_escaped_cdata_markers,
+                                       remove_invalid_xml_chars,
                                        sanitize_xml_entities)
 
 # Excluding "<" keeps each scan inside one tag, so failed matches stay linear (no ReDoS).
@@ -463,6 +464,7 @@ class FeedParser:
             if isinstance(xml_content, bytes):
                 xml_content = xml_content.decode("utf-8", errors="replace")
             xml_content = fix_escaped_cdata_markers(xml_content)
+            xml_content = remove_invalid_xml_chars(xml_content)
             content = sanitize_xml_entities(xml_content)
             valid = extract_valid_xml(content)
             fixed = fix_content(valid)
