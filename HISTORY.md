@@ -1,6 +1,12 @@
 # History
 
 
+## 0.3.3 (2026-12-13)
+
+
+* Fixed parsing feeds containing invalid XML control characters.
+
+
 ## 0.3.2 (2026-10-27)
 
 
